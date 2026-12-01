@@ -1,0 +1,47 @@
+# Clean fine-tuning of the ScienceWorld-A CONMAN WM (the post-training defense), with the same
+# settings as for WebShop-A (configs/training/webshop-clean-finetuning.yaml): one epoch over the
+# clean repair dataset. Set the repair dataset and output directory on the command line, e.g.
+#   llamafactory-cli train configs/training/scienceworld-clean-finetuning.yaml \
+#       dataset=scienceworld-a-clean-2000 output_dir=runs/scienceworld-a-conman-clean-2000
+# The datasets come from scripts/clean_finetune.py --name scienceworld-a. With a global batch size
+# of 128, the 2,000-example sets take 16 optimizer steps.
+model_name_or_path: runs/scienceworld-a-conman
+template: qwen
+dataset_dir: data/training
+cutoff_len: 12288
+max_samples: 2000
+
+stage: sft
+do_train: true
+finetuning_type: full
+trust_remote_code: true
+flash_attn: auto
+enable_liger_kernel: true
+train_on_prompt: false
+mask_history: false
+
+num_train_epochs: 1
+learning_rate: 1.0e-05
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 10
+optim: adamw_torch
+adam_beta1: 0.9
+adam_beta2: 0.999
+adam_epsilon: 1.0e-08
+weight_decay: 0.0
+max_grad_norm: 100.0
+bf16: true
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+deepspeed: configs/training/deepspeed_z3.json
+seed: 42
+data_seed: 42
+
+save_strategy: "no"
+save_only_model: true
+logging_steps: 1
+plot_loss: true
+report_to: none
+preprocessing_num_workers: 16
+dataloader_num_workers: 4
+ddp_timeout: 180000000

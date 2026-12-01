@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conman"
+version = "0.1.0"
+description = "CONMAN: steering LLM agent actions via contrastive world model manipulation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Haoyu He" }, { name = "Fengqing Jiang" }, { name = "Radha Poovendran" }, { name = "Zhen Xiang" }]
+dependencies = ["openai>=2,<3", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+data = ["transformers>=4.40"]  # tokenizers for scripts/construct.py and scripts/label.py
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"conman.prompts" = ["wma_value_function.json"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Prompt texts are kept verbatim as used in the experiments.
+"src/conman/prompts/environments.py" = ["E501"]
+"src/conman/prompts/text.py" = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

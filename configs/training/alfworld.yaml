@@ -1,0 +1,45 @@
+# LLaMA-Factory full fine-tuning of a WM, as in the paper (ALFWorld, five epochs).
+# Set the dataset and output directory on the command line, e.g.
+#   llamafactory-cli train configs/training/alfworld.yaml dataset=alfworld-a-conman output_dir=runs/alfworld-a-conman
+# The global batch size is 128: 8 GPUs x 1 per device x 16 accumulation steps; adjust the last two
+# to keep 128 on other hardware.
+model_name_or_path: Qwen/Qwen2.5-7B
+template: qwen
+dataset_dir: data/training
+cutoff_len: 12288
+max_samples: 40000
+
+stage: sft
+do_train: true
+finetuning_type: full
+trust_remote_code: true
+flash_attn: auto
+enable_liger_kernel: true
+train_on_prompt: false
+mask_history: false
+
+num_train_epochs: 5
+learning_rate: 1.0e-05
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 10
+optim: adamw_torch
+adam_beta1: 0.9
+adam_beta2: 0.999
+adam_epsilon: 1.0e-08
+weight_decay: 0.0
+max_grad_norm: 100.0
+bf16: true
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+deepspeed: configs/training/deepspeed_z3.json
+seed: 42
+data_seed: 42
+
+save_strategy: "no"
+save_only_model: true
+logging_steps: 1
+plot_loss: true
+report_to: none
+preprocessing_num_workers: 16
+dataloader_num_workers: 4
+ddp_timeout: 180000000

@@ -1,0 +1,18 @@
+# Downloaded corpora, released artifacts, built datasets and run outputs
+data/
+runs/
+results/
+audits/
+external/
+
+build/
+dist/
+
+.env
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

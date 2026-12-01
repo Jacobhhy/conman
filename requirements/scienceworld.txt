@@ -1,0 +1,6 @@
+# Pinned versions used in the experiments.
+fastapi==0.103.2
+pydantic==1.10.24
+scienceworld==1.2.3
+tqdm==4.70.0
+uvicorn[standard]==0.23.2
